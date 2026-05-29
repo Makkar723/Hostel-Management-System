@@ -1,0 +1,92 @@
+# =========================
+# Dependencies
+# =========================
+node_modules/
+package-lock.json.bak
+
+# Bundled / portable Node.js runtime (use system Node instead)
+node-v*/
+node.zip
+*.node
+
+# =========================
+# Environment & secrets
+# =========================
+.env
+.env.*
+!.env.example
+
+# =========================
+# Logs & runtime output
+# =========================
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# =========================
+# OS-generated files
+# =========================
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# =========================
+# IDE / editor files
+# =========================
+.vscode/
+!.vscode/extensions.json
+!.vscode/settings.json.example
+.idea/
+*.iml
+*.ipr
+*.iws
+*.sublime-project
+*.sublime-workspace
+
+# Cursor
+.cursor/
+
+# =========================
+# Build & cache artifacts
+# =========================
+dist/
+build/
+.cache/
+.parcel-cache/
+.turbo/
+coverage/
+.nyc_output/
+
+# =========================
+# Temporary & scratch files
+# =========================
+tmp/
+temp/
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# Project-specific dev scratch (duplicate trigger installer)
+hostel_management_system/temp_triggers.js
+
+# =========================
+# Archives & large binaries
+# =========================
+*.zip
+*.tar
+*.tar.gz
+*.rar
+*.7z
+
+# Keep small project assets; exclude accidental dumps
+*.sql.bak
+*.dump

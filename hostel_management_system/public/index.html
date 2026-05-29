@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hostel Management System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="header-contained">
+            <img src="logo.png" alt="Logo" class="logo">
+            <h1>Hostel Management System</h1>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Messages -->
+        <div id="message-box" class="message hidden"></div>
+
+        <!-- Operations Panel -->
+        <section class="ops-panel">
+            <div class="card">
+                <h2>1. Apply for Hostel</h2>
+                <form id="apply-form">
+                    <div class="form-group">
+                        <label for="apply-student-id">Student ID:</label>
+                        <input type="number" id="apply-student-id" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="apply-priority">Priority (1=High):</label>
+                        <input type="number" id="apply-priority" min="1" required>
+                    </div>
+                    <button type="submit">Submit Application</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2>2. Allocate Room</h2>
+                <form id="allocate-form">
+                    <div class="form-group">
+                        <label for="allocate-student-id">Student ID:</label>
+                        <input type="number" id="allocate-student-id" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="allocate-room-no">Room No (optional):</label>
+                        <input type="text" id="allocate-room-no" placeholder="e.g. A101 (Leave blank to auto-assign)">
+                    </div>
+                    <button type="submit" class="btn-primary">Allocate</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2>3. Cancel Allotment</h2>
+                <form id="cancel-form">
+                    <div class="form-group">
+                        <label for="cancel-student-id">Student ID:</label>
+                        <input type="number" id="cancel-student-id" required>
+                    </div>
+                    <button type="submit" class="btn-danger">Cancel</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2>4. Reject from Waitlist</h2>
+                <form id="reject-waitlist-form">
+                    <div class="form-group">
+                        <label for="reject-student-id">Student ID:</label>
+                        <input type="number" id="reject-student-id" required>
+                    </div>
+                    <button type="submit" class="btn-danger">Remove from Waitlist</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Concurrency Test Footnotes -->
+        <div style="font-size: 0.9em; color: #666; margin-top: 20px; text-align: center;">
+            <p><strong>Concurrency Tests (Backend):</strong> 
+               <code>node concurrent_allocate.js [student_id] [room_no]</code> | 
+               <code>node concurrent_reject.js [student_id]</code>
+            </p>
+        </div>
+
+        <!-- Data View Panel -->
+        <section class="data-panel">
+            <div class="actions">
+                <button id="btn-fetch-students" class="btn-secondary">Fetch Students Status</button>
+                <button id="btn-fetch-waitlist" class="btn-secondary">Fetch Waitlist</button>
+                <button id="btn-fetch-allotments" class="btn-primary">View Allotments</button>
+                <button id="btn-fetch-rooms" class="btn-success">Available Rooms</button>
+                <button id="btn-fetch-stats" class="btn-success">Hostel Stats</button>
+            </div>
+            
+            <div id="table-container" class="table-container hidden">
+                <h3 id="table-title">Results</h3>
+                <table id="data-table">
+                    <thead id="table-head"></thead>
+                    <tbody id="table-body"></tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
